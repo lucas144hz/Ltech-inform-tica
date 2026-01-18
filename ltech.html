@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>LTech Informática</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    background-image: url("imagens/logoLtech.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 300px;
+    background-attachment: fixed;
+    text-align: center;
+    padding: 20px;
+
+}
+/* FUNDO ESCURECIDO */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    overflow-y: auto;
+    padding: 20px 0;
+}
+
+
+
+
+/* ANIMAÇÃO */
+@keyframes modalFade {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* TÍTULO */
+.modal-conteudo h3 {
+    margin-bottom: 15px;
+    font-size: 22px;
+    color: #009688;
+}
+.modal-conteudo p {
+    color: #000000;
+}
+/* INPUT DE VALOR */
+.modal-conteudo input {
+    width: 80%;
+    padding: 14px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    outline: none;
+    margin-bottom: 10px;
+}
+
+.modal-conteudo input:focus {
+    border-color: #009688;
+    box-shadow: 0 0 0 2px rgba(0,150,136,0.15);
+}
+
+/* QR CODE */
+#qrcode {
+    display: flex;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+/* TEXTAREA PIX */
+.modal-conteudo textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 13px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    resize: none;
+    background: #f9f9f9;
+}
+
+/* BOTÕES */
+.botao {
+    width: 100%;
+    padding: 14px;
+    font-size: 17px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+    background: linear-gradient(135deg, #00bfa5, #009688);
+    color: #fff;
+    font-weight: bold;
+}
+
+.botao:hover {
+    opacity: 0.95;
+}
+
+/* BOTÃO FECHAR */
+.botao.fechar,
+.modal-conteudo button[style*="background:#ccc"] {
+    background: #e0e0e0 !important;
+    color: #333 !important;
+    font-weight: normal;
+}
+
+.logo {
+    max-width: 120px;
+}
+.overlay {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 500px;
+    margin: auto;
+}
+h1 {
+    color: #008b8b;
+}
+.botao {
+    display: block;
+    background: #00bfa5;
+    color: white;
+    padding: 15px;
+    margin: 10px auto;
+    width: 90%;
+    max-width: 400px;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 18px;
+}
+.botao:hover {
+    background: #009688;
+}
+.box {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.modal-conteudo {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 350px;
+    margin: 15% auto;
+    text-align: center;
+}
+
+.fechar {
+    background: #008b8b;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+    font-size: 16px;
+}
+.fechar:hover {
+    background: #006666;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<img src="/imagens/logoLtech.png" class="logo">
+<h1>Ltech Informática</h1>
+
+<a class="botao" href="https://www.instagram.com/ltech.informatica_?igsh=MWtjMXZwaDRmaXRnZA==">📸 Instagram</a>
+<a class="botao" href="https://wa.me/553196632026">💬 WhatsApp</a>
+<button class="botao" onclick="abrirHorario()">⏰ Horário de Atendimento</button>
+
+
+
+
+<div id="modalHorario" class="modal">
+  <div class="modal-conteudo">
+    <h2>⏰ Horário de Atendimento</h2>
+
+    <p><strong>Segunda a Sexta</strong><br>
+    08:00 às 19:00</p>
+
+    <p><strong>Sábado</strong><br>
+    08:00 às 16:00</p>
+
+    <p><strong>Domingo</strong><br>
+    Fechado</p>
+
+    <button class="fechar" onclick="fecharHorario()">Fechar</button>
+  </div>
+</div>
+
+
+<button class="botao" onclick="abrirPix()">💰 Pagar com Pix</button>
+
+<div id="modalPix" class="modal">
+  <div class="modal-conteudo">
+
+    <h3>Pagamento via Pix</h3>
+
+    <input
+      id="valorPix"
+      type="number"
+      step="0.01"
+      placeholder="Digite o valor (ex: 25.00)"
+    >
+
+    <button class="botao" onclick="gerarPix()">Gerar Pix</button>
+
+    <div id="qrcode" style="margin-top:15px;"></div>
+
+    <p><strong>Pix Copia e Cola</strong></p>
+    <textarea id="pixTexto" rows="4" readonly></textarea>
+
+    <button class="botao" onclick="copiarPix()">📋 Copiar Pix</button>
+    <button class="botao" style="background:#ccc" onclick="fecharPix()">Fechar</button>
+
+  </div>
+</div>
+<button class="botao" onclick="conectarWifi()">
+📶 Conectar ao Wi-Fi
+</button>
+
+<div class="box">
+<h2>📶 Wi-Fi</h2>
+<p><strong>Rede:</strong> LTECH_WIFI</p>
+<p><strong>Senha:</strong> 12345678</p>
+</div>
+
+<script>
+function conectarWifi() {
+    const wifi = "WIFI:T:WPA;S=ROSALIA;P=10152025;;";
+    window.location.href = "data:text/plain," + encodeURIComponent(wifi);
+}
+</script>
+
+<script>
+function abrirHorario() {
+    document.getElementById("modalHorario").style.display = "block";
+}
+
+function fecharHorario() {
+    document.getElementById("modalHorario").style.display = "none";
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+// 🔐 SEU PIX BASE (SEM VALOR)
+const PIX_BASE = "00020126580014br.gov.bcb.pix0136eff035c3-f1cc-4ee2-a4b7-d6e6f2cfc00f5204000053039865802BR592559.609.455 LUCAS DIAS SIL6008BRASILIA62070503***6304DE8A";
+
+function abrirPix() {
+    document.getElementById("modalPix").style.display = "block";
+    document.getElementById("qrcode").innerHTML = "";
+    document.getElementById("pixTexto").value = "";
+    document.getElementById("valorPix").value = "";
+}
+
+function fecharPix() {
+    document.getElementById("modalPix").style.display = "none";
+}
+
+function gerarPix() {
+    let valor = document.getElementById("valorPix").value;
+    if (!valor || valor <= 0) {
+        alert("Digite um valor válido");
+        return;
+    }
+
+    valor = parseFloat(valor).toFixed(2);
+
+    const pixComValor = inserirValorNoPix(PIX_BASE, valor);
+
+    document.getElementById("pixTexto").value = pixComValor;
+
+    document.getElementById("qrcode").innerHTML = "";
+    new QRCode(document.getElementById("qrcode"), {
+        text: pixComValor,
+        width: 220,
+        height: 220
+    });
+}
+
+function copiarPix() {
+    navigator.clipboard.writeText(
+        document.getElementById("pixTexto").value
+    );
+    alert("Pix copiado!");
+}
+
+// 🧠 INSERE VALOR E RECALCULA CRC
+function inserirValorNoPix(pix, valor) {
+
+    // remove CRC (6304XXXX)
+    let semCRC = pix.slice(0, pix.indexOf("6304"));
+
+    // campo 54 = valor
+    const campoValor = "54" + valor.length.toString().padStart(2, "0") + valor;
+
+    // insere valor antes do campo 58 (BR)
+    semCRC = semCRC.replace("5802BR", campoValor + "5802BR");
+
+    // adiciona CRC novamente
+    const payload = semCRC + "6304";
+    const crc = crc16(payload);
+
+    return payload + crc;
+}
+
+// CRC16 CCITT
+function crc16(payload) {
+    let crc = 0xFFFF;
+    for (let i = 0; i < payload.length; i++) {
+        crc ^= payload.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+            crc = (crc & 0x8000) ? (crc << 1) ^ 0x1021 : crc << 1;
+        }
+    }
+    return (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, "0");
+}
+</script>
+
+
+
+</body>
+</html>
